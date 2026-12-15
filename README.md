@@ -14,7 +14,7 @@ Think of it like functions calling each other:
    it only serves files.
 2. **GitHub Actions** is a robot computer on GitHub that runs a script
    (a _workflow_, in `.github/workflows/`) when something happens.
-3. Our one workflow, `.github/workflows/deploy.yml`, does this every time it runs:
+3. Our one workflow, `.github/workflows/pages.yml`, does this every time it runs:
    - clones **this** repo (for `index.html`, the landing page),
    - clones **`cool-ambernic-game` at its latest `main`** (public repo = no
      token needed to clone it),
