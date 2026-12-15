@@ -78,6 +78,18 @@ jobs:
         with:
           path: _site
 
+      # First-ever deploy can fail if GitHub is still finishing enabling
+      # Pages (or its automatic Jekyll "dynamic" workflow is deploying at
+      # the same moment). Retry once after a pause before giving up.
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Wait before retrying deploy
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 30
+
+      - name: Deploy to GitHub Pages (retry)
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
