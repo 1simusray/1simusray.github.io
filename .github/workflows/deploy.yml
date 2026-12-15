@@ -1,0 +1,83 @@
+# Deploy 1simusray.github.io, including the latest Ambernic game.
+#
+# How GitHub Pages (GitHub Actions mode) works, in programming terms:
+#   - A "workflow" is just a script that runs on a GitHub-hosted computer.
+#   - This one runs when: (a) you push to this repo, (b) the game repo sends
+#     a "repository_dispatch" event after a push to its main branch, or
+#     (c) you click "Run workflow" by hand.
+#   - It clones BOTH repos, builds the game, assembles one folder (_site/),
+#     then hands that folder to GitHub Pages to serve at
+#     https://1simusray.github.io/
+#
+#       _site/index.html          <- landing page (this repo)
+#       _site/ambernic/...        <- built game (cool-ambernic-game @ main)
+#
+# No token is needed to clone the game repo while it is public.
+
+name: Deploy GitHub Pages (with Ambernic)
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [ambernic-updated]   # sent by cool-ambernic-game's build workflow
+  workflow_dispatch:            # manual "Run workflow" button
+
+# Permissions for the automatic per-run GITHUB_TOKEN.
+# contents: read  -> clone repos;  pages: write + id-token: write -> deploy.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false     # never cut a deploy half-way through
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout this Pages repo (the landing page)
+        uses: actions/checkout@v4
+        with:
+          path: pages
+
+      - name: Checkout Ambernic (latest main)
+        uses: actions/checkout@v4
+        with:
+          repository: 1simusray/cool-ambernic-game
+          ref: main             # <-- "latest master/main" pulled on every build
+          path: game
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the game
+        working-directory: game
+        run: npm run build:web   # produces game/dist/
+
+      - name: Assemble the site that will go live
+        run: |
+          mkdir -p _site/ambernic
+          cp pages/index.html _site/index.html
+          cp -r game/dist/. _site/ambernic/
+          touch _site/.nojekyll
+          echo "--- _site contents ---"
+          find _site -type f | sort
+
+      - name: Allow GitHub Pages to use Actions
+        uses: actions/configure-pages@v5
+
+      - name: Upload the site as a Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
