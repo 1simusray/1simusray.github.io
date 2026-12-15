@@ -31,8 +31,8 @@ The workflow runs when:
 | Trigger | When |
 |---|---|
 | `push` to `main` here | you push a change to this repo |
-| `repository_dispatch` (`ambernic-updated`) | the game repo finished a build (see permissions below) |
-| `workflow_dispatch` | you click **Run workflow** in the Actions tab |
+| `workflow_dispatch` (API call from the game repo, or the **Run workflow** button) | the game repo finished a build (see permissions below) |
+| `repository_dispatch` (`ambernic-updated`) | legacy alias, kept harmless |
 
 ## One-time setup (manual, in the browser — cannot be scripted for you)
 
@@ -59,7 +59,7 @@ game repo needs a personal access token (PAT) to trigger this repo's workflow.
 3. **Repository access:** "Only select repositories" → `1simusray.github.io`
    (only this repo — never give a token access to repos it doesn't need).
 4. **Permissions → Repository permissions:** `Actions: Read and write`
-   (needed to trigger a workflow via `repository_dispatch`) and
+   (needed to dispatch this repo's deploy workflow) and
    `Contents: Read-only`.
    _(Fallback if GitHub rejects the dispatch: create a classic token at
    <https://github.com/settings/tokens> with the `repo` and `workflow`
