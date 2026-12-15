@@ -1,4 +1,4 @@
-# Deploy 1simusray.github.io, including the latest Ambernic game.
+# Deploy 1simusray.github.io, including the latest Dungeon Fall game.
 #
 # How GitHub Pages (GitHub Actions mode) works, in programming terms:
 #   - A "workflow" is just a script that runs on a GitHub-hosted computer.
@@ -14,7 +14,7 @@
 #
 # No token is needed to clone the game repo while it is public.
 
-name: Deploy GitHub Pages (with Ambernic)
+name: Deploy GitHub Pages (with Dungeon Fall)
 
 on:
   push:
@@ -46,7 +46,7 @@ jobs:
         with:
           path: pages
 
-      - name: Checkout Ambernic (latest main)
+      - name: Checkout Dungeon Fall (latest main)
         uses: actions/checkout@v4
         with:
           repository: 1simusray/cool-ambernic-game

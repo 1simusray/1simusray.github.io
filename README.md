@@ -1,7 +1,7 @@
 # 1simusray.github.io
 
 My GitHub Pages site: <https://1simusray.github.io/> — currently a landing
-page (`index.html`) linking to **Ambernic** at `/ambernic/`, a game whose
+page (`index.html`) linking to **Dungeon Fall** at `/ambernic/`, a game whose
 source lives in the separate repo
 [`1simusray/cool-ambernic-game`](https://github.com/1simusray/cool-ambernic-game).
 
@@ -84,8 +84,8 @@ masked in logs. Never commit a token into any file.
 git push
 ```
 
-After pushing the game repo, watch its **Actions** tab: "Build Ambernic"
-should pass, then "Deploy GitHub Pages (with Ambernic)" should appear/start
+After pushing the game repo, watch its **Actions** tab: "Build Dungeon Fall"
+should pass, then "Deploy GitHub Pages (with Dungeon Fall)" should appear/start
 in **this** repo's Actions tab. When green, play at
 <https://1simusray.github.io/ambernic/> (first deploy can take a minute or two).
 
